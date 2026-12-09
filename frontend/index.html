@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TRiPSPHERE — Discover the World. Plan Your Journey. Make Memories.</title>
+    <meta name="description" content="Explore 82 Indian and 22 international destinations, build personalized 10-day state circuits, calculate group INR travel budgets, and save trips with TRiPSPHERE." />
+    <meta property="og:title" content="TRiPSPHERE — Discover the World. Plan Your Journey. Make Memories." />
+    <meta property="og:description" content="Full-stack travel discovery, smart itinerary planner, and INR budget calculator for India and the world." />
+    <meta property="og:type" content="website" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Playfair+Display:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/css/style.css" />
+    <link rel="stylesheet" href="/css/animations.css" />
+    <link rel="stylesheet" href="/css/responsive.css" />
+  </head>
+  <body data-page="home">
+    <header id="site-header"></header>
+
+    <main>
+      <!-- Hero Section -->
+      <section class="hero">
+        <div class="hero-bg">
+          <img
+            src="/src/assets/images/hero_himalayan_vista_1796840548871.jpg"
+            alt="Golden hour over snow-capped Himalayan peaks and glacial lake"
+            referrerpolicy="no-referrer"
+          />
+        </div>
+        <div class="hero-scrim"></div>
+        <svg class="hero-ornament" viewBox="0 0 300 300" fill="none" aria-hidden="true">
+          <circle cx="150" cy="150" r="138" stroke="#FFFFFF" stroke-width="1" stroke-dasharray="4 6" />
+          <circle cx="150" cy="150" r="100" stroke="#FFFFFF" stroke-width="0.8" />
+          <ellipse cx="150" cy="150" rx="52" ry="138" stroke="#FFFFFF" stroke-width="0.8" />
+          <line x1="12" y1="150" x2="288" y2="150" stroke="#FFFFFF" stroke-width="0.8" />
+          <line x1="150" y1="12" x2="150" y2="288" stroke="#FFFFFF" stroke-width="0.8" />
+        </svg>
+
+        <div class="container">
+          <div class="hero-content page-enter">
+            <div class="hero-eyebrow">Discover the World &middot; Plan Your Journey &middot; Make Memories</div>
+            <h1 class="hero-title">Your Next Adventure Starts Here.</h1>
+            <p class="hero-subtitle">
+              Discover extraordinary destinations, explore hidden gems and create unforgettable journeys across India and twenty-two global escapes.
+            </p>
+
+            <div class="hero-search-wrap">
+              <form id="hero-search-form" class="hero-search-box" role="search" autocomplete="off">
+                <label for="hero-search-input" class="sr-only">Search destinations</label>
+                <input
+                  id="hero-search-input"
+                  class="hero-search-input"
+                  type="search"
+                  placeholder="Search Manali, Kashmir, Darjeeling, Bali, Switzerland..."
+                />
+                <button type="submit" class="btn btn-navy">Search</button>
+              </form>
+              <div id="hero-search-suggestions" class="search-suggestions" role="listbox" aria-label="Destination suggestions"></div>
+            </div>
+
+            <div class="hero-actions">
+              <a href="/planner.html" class="btn btn-primary">Plan My Trip</a>
+              <a href="/destination.html" class="btn btn-outline-light">Explore Destinations</a>
+              <a href="/explore-india.html" class="btn btn-outline-light">Discover India</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Live Catalog Metrics Strip -->
+      <section class="stats-strip" aria-label="TripSphere Destination Coverage">
+        <div class="container">
+          <div class="stats-grid">
+            <div class="stat-item">
+              <div class="stat-value" data-counter="104" data-suffix="+">104+</div>
+              <div class="stat-label">Curated India &amp; World Destinations</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-value" data-counter="82" data-suffix="">82</div>
+              <div class="stat-label">Destinations Across 17 Indian States &amp; UTs</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-value" data-counter="22" data-suffix="">22</div>
+              <div class="stat-label">International Escapes in Asia, Europe &amp; Beyond</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-value" data-counter="8" data-suffix="">8</div>
+              <div class="stat-label">Distinct Travel Styles &amp; Smart INR Budgets</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Featured Destinations -->
+      <section class="section">
+        <div class="container">
+          <div class="section-header">
+            <div>
+              <span class="section-kicker">Curated Collection</span>
+              <h2 class="section-title">Featured Destinations</h2>
+              <p class="section-subtitle">
+                Iconic alpine valleys, serene backwaters, and global capitals with transparent estimated budgets in Indian Rupees (₹).
+              </p>
+            </div>
+            <a href="/destination.html" class="btn btn-outline">View All 104 Destinations</a>
+          </div>
+
+          <div id="featured-destinations-grid" class="dest-grid"></div>
+        </div>
+      </section>
+
+      <!-- Why TripSphere -->
+      <section class="section section--white reveal">
+        <div class="container">
+          <div class="section-header">
+            <div>
+              <span class="section-kicker">Built for Thoughtful Travelers</span>
+              <h2 class="section-title">Why TripSphere?</h2>
+              <p class="section-subtitle">
+                Every tool you need to move from first inspiration to a structured, budget-checked itinerary.
+              </p>
+            </div>
+            <a href="/planner.html" class="btn btn-navy">Open Trip Planner</a>
+          </div>
+
+          <div class="features-grid">
+            <article class="feature-item">
+              <div class="feature-index">01</div>
+              <h3 class="feature-title">Personalized Trip Planning</h3>
+              <p class="feature-text">Generate editable day-wise itineraries tailored to your chosen destination, trip length, group size, and travel preferences.</p>
+            </article>
+            <article class="feature-item">
+              <div class="feature-index">02</div>
+              <h3 class="feature-title">Smart Budget Calculator</h3>
+              <p class="feature-text">Break down accommodation, dining, transport, activities, and shopping in Indian Rupees with instant per-person and remaining budget totals.</p>
+            </article>
+            <article class="feature-item">
+              <div class="feature-index">03</div>
+              <h3 class="feature-title">Destination Discovery</h3>
+              <p class="feature-text">Search and filter destinations by Indian state, country, travel theme, season, and estimated budget without guesswork.</p>
+            </article>
+            <article class="feature-item">
+              <div class="feature-index">04</div>
+              <h3 class="feature-title">Saved Travel Itineraries</h3>
+              <p class="feature-text">Store custom plans, packing checklists, and wishlists securely in your personal dashboard so every journey stays organized.</p>
+            </article>
+            <article class="feature-item">
+              <div class="feature-index">05</div>
+              <h3 class="feature-title">Explore India in Depth</h3>
+              <p class="feature-text">Dedicated regional coverage across 82 Indian gems in 17 states &amp; UTs — from Manali, Spiti, and Kashmir to Darjeeling, Araku Valley, Coorg, and Munnar.</p>
+            </article>
+            <article class="feature-item">
+              <div class="feature-index">06</div>
+              <h3 class="feature-title">International Travel Discovery</h3>
+              <p class="feature-text">Compare 22 destinations across Asia, Europe, Oceania, and Africa with INR budget estimates and optional currency conversions.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Travel Categories -->
+      <section class="section reveal">
+        <div class="container">
+          <div class="section-header">
+            <div>
+              <span class="section-kicker">Browse by Mood</span>
+              <h2 class="section-title">Travel Categories</h2>
+              <p class="section-subtitle">Select a style to immediately filter destinations across India and around the world.</p>
+            </div>
+          </div>
+
+          <div class="categories-grid">
+            <a class="category-tile" href="/destination.html?category=Beaches">
+              <span class="category-tile-title">Beaches</span>
+              <span class="category-tile-meta">Goa, Maldives, Havelock, Bali &amp; Greece &rarr;</span>
+            </a>
+            <a class="category-tile" href="/destination.html?category=Mountains">
+              <span class="category-tile-title">Mountains</span>
+              <span class="category-tile-meta">Manali, Darjeeling, Switzerland &amp; Ooty &rarr;</span>
+            </a>
+            <a class="category-tile" href="/destination.html?category=Adventure">
+              <span class="category-tile-title">Adventure</span>
+              <span class="category-tile-meta">Leh, Gulmarg, Rishikesh, Iceland &amp; NZ &rarr;</span>
+            </a>
+            <a class="category-tile" href="/destination.html?category=Heritage">
+              <span class="category-tile-title">Heritage</span>
+              <span class="category-tile-meta">Jaipur, Udaipur, Hampi, Paris &amp; Egypt &rarr;</span>
+            </a>
+            <a class="category-tile" href="/destination.html?category=Nature">
+              <span class="category-tile-title">Nature</span>
+              <span class="category-tile-meta">Kashmir, Munnar, Coorg, Araku &amp; Shillong &rarr;</span>
+            </a>
+            <a class="category-tile" href="/destination.html?category=Spiritual">
+              <span class="category-tile-title">Spiritual</span>
+              <span class="category-tile-meta">Varanasi, Amritsar, Tirupati &amp; Rameswaram &rarr;</span>
+            </a>
+            <a class="category-tile" href="/destination.html?category=Shopping">
+              <span class="category-tile-title">Shopping</span>
+              <span class="category-tile-meta">Dubai, Singapore, London &amp; Bengaluru &rarr;</span>
+            </a>
+            <a class="category-tile" href="/destination.html?category=Food%20and%20Culture">
+              <span class="category-tile-title">Food and Culture</span>
+              <span class="category-tile-meta">Hyderabad, Tokyo, Thailand, Vietnam &amp; Turkey &rarr;</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Sample Testimonials (Explicitly labeled as demonstration content) -->
+      <section class="section section--white reveal">
+        <div class="container">
+          <div class="section-header">
+            <div>
+              <span class="section-kicker">Demonstration Testimonials</span>
+              <h2 class="section-title">How Travelers Plan with TripSphere</h2>
+              <p class="demo-disclaimer">Note: The testimonials below are sample demonstration entries included to illustrate the community layout.</p>
+            </div>
+          </div>
+
+          <div class="testimonials-grid">
+            <article class="testimonial-card">
+              <p class="testimonial-quote">
+                “Mapping out our 5-day Manali and Solang Valley itinerary alongside the live INR budget calculator helped our group stay ₹6,500 under our planned ceiling.”
+              </p>
+              <div class="testimonial-author">
+                <div class="testimonial-name">Karthik Reddy (Sample Traveler)</div>
+                <div class="testimonial-role">Planned Manali &middot; 4 Travellers &middot; Demonstration Entry</div>
+              </div>
+            </article>
+            <article class="testimonial-card">
+              <p class="testimonial-quote">
+                “Comparing Munnar, Coorg, and Araku Valley side by side by season and estimated budget made choosing our monsoon-end road trip effortless.”
+              </p>
+              <div class="testimonial-author">
+                <div class="testimonial-name">Priya Menon (Sample Traveler)</div>
+                <div class="testimonial-role">Planned Kerala &amp; Coorg &middot; Demonstration Entry</div>
+              </div>
+            </article>
+            <article class="testimonial-card">
+              <p class="testimonial-quote">
+                “Having our Switzerland day-wise schedule, INR-to-EUR estimate, and packing checklist inside one dashboard kept every travel detail clear.”
+              </p>
+              <div class="testimonial-author">
+                <div class="testimonial-name">Siddharth Verma (Sample Traveler)</div>
+                <div class="testimonial-role">Planned Switzerland &middot; Demonstration Entry</div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer id="site-footer"></footer>
+
+    <script type="module" src="/js/destinations.js"></script>
+  </body>
+</html>

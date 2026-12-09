@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Explore India — TRiPSPHERE</title>
+    <meta name="description" content="Discover the Beauty of India across 82 destinations in 17 states and union territories including Manali, Spiti, Kasol, Kashmir, Darjeeling, Araku Valley, Coorg, and Munnar." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Playfair+Display:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/css/style.css" />
+    <link rel="stylesheet" href="/css/animations.css" />
+    <link rel="stylesheet" href="/css/responsive.css" />
+  </head>
+  <body data-page="india">
+    <header id="site-header"></header>
+
+    <main>
+      <section class="page-banner page-banner--image">
+        <div class="hero-bg">
+          <img
+            src="/src/assets/images/dest_kashmir_lake_1796840548736.jpg"
+            alt="Dal Lake in Srinagar, Kashmir at golden dawn"
+            referrerpolicy="no-referrer"
+          />
+        </div>
+        <div class="hero-scrim"></div>
+        <div class="container page-enter">
+          <span class="section-kicker" style="color:var(--coral);">Main Destination Collection &middot; 82 Destinations Across 17 States &amp; UTs</span>
+          <h1 class="page-banner-title">Discover the Beauty of India</h1>
+          <p class="page-banner-lead">
+            Journey from snow-blanketed Himalayan valleys in Manali and Kashmir to terraced tea estates in Darjeeling and Munnar, coffee hills of Araku and Coorg, desert palaces, and tropical Andaman shores.
+          </p>
+        </div>
+      </section>
+
+      <!-- Special Destination Highlights -->
+      <section class="section section--white">
+        <div class="container">
+          <div class="section-header">
+            <div>
+              <span class="section-kicker">Signature Indian Escapes</span>
+              <h2 class="section-title">Special Destination Highlights</h2>
+              <p class="section-subtitle">
+                Featured visual collections spotlighting Manali, Kashmir, Darjeeling, Araku Valley, Coorg, and Munnar.
+              </p>
+            </div>
+            <a href="/planner.html" class="btn btn-primary">Build Custom India Itinerary</a>
+          </div>
+          <div id="india-highlights-bento" class="highlights-bento"></div>
+        </div>
+      </section>
+
+      <!-- 10-Day Full-State Group Circuits -->
+      <section class="section">
+        <div class="container">
+          <div class="section-header">
+            <div>
+              <span class="section-kicker">Multi-Destination Group Routes</span>
+              <h2 class="section-title">Explore an Entire State in 10 Days</h2>
+              <p class="section-subtitle">
+                Travelling with friends or family? Launch a ready-made 10-day circuit covering multiple destinations across one state with automatic inter-city transfers and per-person INR cost splits.
+              </p>
+            </div>
+            <a href="/planner.html?mode=multi" class="btn btn-navy">Build Custom Multi-Stop Route</a>
+          </div>
+          <div id="india-circuits-grid" class="circuit-cards-grid"></div>
+        </div>
+      </section>
+
+      <!-- All 82 Indian Destinations with State & Category Filters -->
+      <section class="section section--white">
+        <div class="container">
+          <div class="section-header">
+            <div>
+              <span class="section-kicker">Complete India Atlas</span>
+              <h2 class="section-title">Explore All 82 Indian Destinations</h2>
+              <p class="section-subtitle">Filter by state or union territory, travel theme, or estimated INR budget.</p>
+            </div>
+            <a id="plan-selected-state-btn" href="/planner.html?state=Himachal%20Pradesh" class="btn btn-primary">Plan Full Himachal Pradesh (10 Days)</a>
+          </div>
+
+          <div id="category-filter-bar" class="segmented-bar" role="group" aria-label="Filter by travel category">
+            <button type="button" class="seg-btn is-active" data-cat="All">All Categories</button>
+            <button type="button" class="seg-btn" data-cat="Mountains">Mountains</button>
+            <button type="button" class="seg-btn" data-cat="Nature">Nature</button>
+            <button type="button" class="seg-btn" data-cat="Beaches">Beaches</button>
+            <button type="button" class="seg-btn" data-cat="Heritage">Heritage</button>
+            <button type="button" class="seg-btn" data-cat="Adventure">Adventure</button>
+            <button type="button" class="seg-btn" data-cat="Spiritual">Spiritual</button>
+            <button type="button" class="seg-btn" data-cat="Food and Culture">Food and Culture</button>
+            <button type="button" class="seg-btn" data-cat="Shopping">Shopping</button>
+          </div>
+
+          <div class="filter-panel">
+            <div class="filter-grid">
+              <div class="field-group">
+                <label class="field-label" for="filter-search">Search Destination or Attraction</label>
+                <input id="filter-search" class="input" type="search" placeholder="e.g. Manali, Dal Lake, Araku, Hampi..." />
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="filter-state">Indian State / UT</label>
+                <select id="filter-state" class="select"></select>
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="filter-budget">Estimated Budget (INR)</label>
+                <select id="filter-budget" class="select">
+                  <option value="">Any Budget</option>
+                  <option value="under15k">Under ₹15,000</option>
+                  <option value="15k-25k">₹15,000 – ₹25,000</option>
+                  <option value="above25k">Above ₹25,000</option>
+                </select>
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="filter-sort">Sort By</label>
+                <select id="filter-sort" class="select">
+                  <option value="popularity">Popularity</option>
+                  <option value="budget_asc">Est. Budget: Low to High</option>
+                  <option value="budget_desc">Est. Budget: High to Low</option>
+                  <option value="name_asc">Name: A to Z</option>
+                </select>
+              </div>
+              <div style="grid-column: span 2; display:flex; justify-content:flex-end;">
+                <button type="button" id="clear-filters-btn" class="btn btn-outline">Reset Filters</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="results-meta">
+            <span id="results-count">Loading Indian destinations...</span>
+          </div>
+
+          <div id="india-destinations-grid" class="dest-grid"></div>
+        </div>
+      </section>
+    </main>
+
+    <footer id="site-footer"></footer>
+
+    <script type="module" src="/js/destinations.js"></script>
+  </body>
+</html>

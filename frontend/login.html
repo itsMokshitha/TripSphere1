@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Login — TRiPSPHERE</title>
+    <meta name="description" content="Sign in to your TRiPSPHERE account to manage saved trips, wishlists, and packing checklists." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Playfair+Display:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/css/style.css" />
+    <link rel="stylesheet" href="/css/animations.css" />
+    <link rel="stylesheet" href="/css/responsive.css" />
+  </head>
+  <body data-page="login">
+    <header id="site-header"></header>
+
+    <main class="auth-section">
+      <div class="container">
+        <div class="auth-split page-enter">
+          <div class="auth-visual">
+            <img
+              src="/src/assets/images/dest_manali_valley_1796840550936.jpg"
+              alt="Snow-covered Himalayan peaks in Manali"
+              referrerpolicy="no-referrer"
+            />
+            <div class="hero-scrim"></div>
+            <div class="auth-visual-content">
+              <span class="section-kicker" style="color:var(--coral);">Welcome Back</span>
+              <h2 class="section-title" style="color:var(--white);margin-bottom:10px;">Pick Up Your Journey Where You Left Off.</h2>
+              <p style="margin:0;color:rgba(255,255,255,0.85);font-size:0.94rem;">
+                Access your saved day-wise itineraries, INR budget calculations, packing checklists, and destination wishlist securely.
+              </p>
+            </div>
+          </div>
+
+          <div class="auth-form-pane">
+            <span class="section-kicker">Traveler Sign In</span>
+            <h1 class="section-title" style="font-size:2rem;margin-bottom:8px;">Sign In to TRiPSPHERE</h1>
+            <p style="margin:0 0 24px;color:var(--muted);font-size:0.92rem;">
+              Enter your registered email and password.
+            </p>
+
+            <div id="auth-message" class="form-msg" role="alert"></div>
+
+            <form id="login-form" class="form-stack" novalidate>
+              <div class="field-group">
+                <label class="field-label" for="login-email">Email Address</label>
+                <input type="email" id="login-email" class="input" placeholder="you@example.com" required autocomplete="email" />
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="login-password">Password</label>
+                <input type="password" id="login-password" class="input" placeholder="Enter your password" required autocomplete="current-password" />
+              </div>
+              <button type="submit" id="login-submit-btn" class="btn btn-navy" style="width:100%;margin-top:6px;">Sign In</button>
+            </form>
+
+            <p style="margin:22px 0 0;font-size:0.88rem;color:var(--muted);">
+              New to TRiPSPHERE? <a href="/register.html" style="color:var(--ocean);font-weight:600;">Create an account</a>
+            </p>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <footer id="site-footer"></footer>
+
+    <script type="module" src="/js/auth.js"></script>
+  </body>
+</html>

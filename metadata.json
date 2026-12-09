@@ -1,0 +1,6 @@
+{
+  "name": "TRiPSPHERE",
+  "description": "Discover the World. Plan Your Journey. Make Memories. A full-stack travel planning platform for exploring India and international destinations, building day-wise itineraries, and calculating travel budgets.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

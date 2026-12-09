@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Smart 10-Day Group &amp; State Circuit Planner — TRiPSPHERE</title>
+    <meta name="description" content="Plan a 10-day full-state circuit like Himachal Pradesh, Kerala, or Kashmir, or build a custom multi-destination group trip with live INR per-person budgets." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Playfair+Display:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/css/style.css" />
+    <link rel="stylesheet" href="/css/animations.css" />
+    <link rel="stylesheet" href="/css/responsive.css" />
+  </head>
+  <body data-page="planner">
+    <header id="site-header"></header>
+
+    <main>
+      <section class="page-banner">
+        <div class="container page-enter">
+          <span class="section-kicker" style="color:var(--coral);">10-Day Group &amp; Multi-Destination Planning Studio</span>
+          <h1 class="page-banner-title">Smart Trip Planner &amp; Group Budget Calculator</h1>
+          <p class="page-banner-lead">
+            Explore an entire Indian state in 10 days — such as Himachal Pradesh, Kashmir, Kerala, or Rajasthan — or combine multiple destinations for your group with automatic day-by-day routing and per-person INR cost splits.
+          </p>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="container">
+          <div id="edit-mode-notice" class="status-banner status-banner--info" style="display:none;margin-bottom:24px;"></div>
+
+          <div class="planner-layout">
+            <!-- Left Column: Trip Builder & Editable Itinerary -->
+            <div style="display:flex;flex-direction:column;gap:28px;">
+              <section class="surface-card">
+                <span class="section-kicker">Step 1 &middot; Route &amp; Group Configuration</span>
+                <h2 class="section-title" style="font-size:1.55rem;margin-bottom:16px;">Configure Your 10-Day Journey</h2>
+
+                <!-- Planning Mode Tabs -->
+                <div class="segmented-bar" id="planner-mode-tabs" role="tablist" aria-label="Trip planning mode" style="margin-bottom:20px;">
+                  <button type="button" class="seg-btn is-active" data-plan-mode="state-circuit" role="tab" aria-selected="true">Full State / Region Circuit</button>
+                  <button type="button" class="seg-btn" data-plan-mode="multi" role="tab" aria-selected="false">Custom Multi-Destination</button>
+                  <button type="button" class="seg-btn" data-plan-mode="single" role="tab" aria-selected="false">Single Destination</button>
+                </div>
+
+                <div class="form-stack">
+                  <!-- State Circuit Picker (visible in state-circuit mode) -->
+                  <div id="state-circuit-panel" class="field-group">
+                    <label class="field-label" for="plan-state-select">Select State or Region to Explore Fully</label>
+                    <select id="plan-state-select" class="select"></select>
+                  </div>
+
+                  <!-- Single Destination Picker (visible in single mode) -->
+                  <div id="single-dest-panel" class="field-group" style="display:none;">
+                    <label class="field-label" for="plan-destination">Destination</label>
+                    <select id="plan-destination" class="select"></select>
+                  </div>
+
+                  <!-- Multi-Destination Route Builder (visible in state-circuit & multi modes) -->
+                  <div id="multi-route-panel" class="route-builder-box">
+                    <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px;flex-wrap:wrap;">
+                      <span class="field-label" style="margin:0;">Route Stops (<span id="route-stop-count" class="tabular">0</span> destinations — up to 8)</span>
+                      <span style="font-size:0.78rem;color:var(--muted);">Reorder or add destinations to customize your group route</span>
+                    </div>
+
+                    <div id="route-stops-list" class="route-stops-list"></div>
+
+                    <div style="display:flex;gap:10px;margin-top:12px;flex-wrap:wrap;">
+                      <select id="add-stop-select" class="select" style="flex:1;min-width:220px;" aria-label="Add another destination to route"></select>
+                      <button type="button" id="add-stop-btn" class="btn btn-ocean btn-sm">+ Add Stop</button>
+                    </div>
+                  </div>
+
+                  <div style="display:grid;grid-template-columns:1.4fr 1fr;gap:14px;">
+                    <div class="field-group">
+                      <label class="field-label" for="plan-title">Trip Name</label>
+                      <input type="text" id="plan-title" class="input" placeholder="e.g. Himachal Pradesh 10-Day Group Circuit" maxlength="160" />
+                    </div>
+                    <div class="field-group">
+                      <label class="field-label" for="plan-group-type">Group Style</label>
+                      <select id="plan-group-type" class="select">
+                        <option value="Friends Group">Friends Group</option>
+                        <option value="Family Group">Family Group</option>
+                        <option value="College / Team Trip">College / Team Trip</option>
+                        <option value="Couple">Couple</option>
+                        <option value="Solo">Solo</option>
+                      </select>
+                    </div>
+                  </div>
+
+                  <div style="display:grid;grid-template-columns:repeat(3, 1fr);gap:14px;">
+                    <div class="field-group">
+                      <label class="field-label" for="plan-start-date">Starting Date</label>
+                      <input type="date" id="plan-start-date" class="input" required />
+                    </div>
+                    <div class="field-group">
+                      <label class="field-label" for="plan-days">Number of Days</label>
+                      <input type="number" id="plan-days" class="input tabular" min="1" max="30" value="10" />
+                    </div>
+                    <div class="field-group">
+                      <label class="field-label" for="plan-travellers">Group Size (Travellers)</label>
+                      <input type="number" id="plan-travellers" class="input tabular" min="1" max="24" value="4" />
+                    </div>
+                  </div>
+
+                  <div class="field-group">
+                    <label class="field-label" for="plan-budget">Target Group Budget (INR ₹)</label>
+                    <input type="number" id="plan-budget" class="input tabular" min="0" step="500" value="120000" />
+                  </div>
+
+                  <div class="field-group">
+                    <span class="field-label">Group Travel Preferences</span>
+                    <div class="pref-grid">
+                      <label class="pref-option"><input type="checkbox" name="trip-pref" value="Beaches" /> Beaches</label>
+                      <label class="pref-option"><input type="checkbox" name="trip-pref" value="Mountains" checked /> Mountains</label>
+                      <label class="pref-option"><input type="checkbox" name="trip-pref" value="Adventure" checked /> Adventure</label>
+                      <label class="pref-option"><input type="checkbox" name="trip-pref" value="Shopping" /> Shopping</label>
+                      <label class="pref-option"><input type="checkbox" name="trip-pref" value="Museums" /> Museums</label>
+                      <label class="pref-option"><input type="checkbox" name="trip-pref" value="Food" checked /> Food</label>
+                      <label class="pref-option"><input type="checkbox" name="trip-pref" value="Nature" checked /> Nature</label>
+                      <label class="pref-option"><input type="checkbox" name="trip-pref" value="Heritage" /> Heritage</label>
+                      <label class="pref-option"><input type="checkbox" name="trip-pref" value="Spiritual tourism" /> Spiritual tourism</label>
+                    </div>
+                  </div>
+
+                  <div class="field-group">
+                    <label class="field-label" for="plan-notes">Group Notes &amp; Transport Plan (Optional)</label>
+                    <textarea id="plan-notes" class="textarea" placeholder="Tempo traveller pickup point, hotel room sharing preferences, dietary notes..."></textarea>
+                  </div>
+
+                  <div style="display:flex;gap:12px;flex-wrap:wrap;padding-top:6px;">
+                    <button type="button" id="generate-itinerary-btn" class="btn btn-navy">Generate 10-Day Itinerary</button>
+                    <button type="button" id="save-trip-btn" class="btn btn-primary">Confirm &amp; Save Trip</button>
+                    <button type="button" id="export-trip-pdf-btn" class="btn btn-ocean">Export Draft PDF</button>
+                    <button type="button" id="delete-trip-btn" class="btn btn-danger" style="display:none;">Delete Trip</button>
+                  </div>
+                </div>
+              </section>
+
+              <!-- Step 2: Best Hotels & Group Room-Sharing Calculator -->
+              <section class="surface-card" id="accommodation-studio">
+                <div style="display:flex;align-items:flex-end;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:16px;">
+                  <div>
+                    <span class="section-kicker">Step 2 &middot; Accommodation &amp; Best Hotels</span>
+                    <h2 class="section-title" style="font-size:1.55rem;margin-bottom:4px;">Best Stays &amp; Group Room-Sharing</h2>
+                    <p style="margin:0;font-size:0.86rem;color:var(--muted);">Pick a stay tier or tap any hotel along your route — room counts and accommodation budget update live.</p>
+                  </div>
+                  <div class="field-group" style="min-width:220px;">
+                    <label class="field-label" for="stay-room-sharing">Room-Sharing Style</label>
+                    <select id="stay-room-sharing" class="select">
+                      <option value="double">Double Sharing (2 per room)</option>
+                      <option value="triple">Triple Sharing (3 per room)</option>
+                      <option value="villa">Group Villa / Homestay (5 per unit)</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="segmented-bar" id="stay-tier-tabs" role="tablist" aria-label="Preferred hotel tier" style="margin-bottom:16px;">
+                  <button type="button" class="seg-btn" data-stay-tier="Budget" role="tab" aria-selected="false">Budget &amp; Backpacking</button>
+                  <button type="button" class="seg-btn is-active" data-stay-tier="Mid-Range" role="tab" aria-selected="true">Mid-Range &amp; Boutique</button>
+                  <button type="button" class="seg-btn" data-stay-tier="Luxury" role="tab" aria-selected="false">Luxury &amp; Heritage</button>
+                </div>
+
+                <div id="stay-summary-strip" class="stay-summary-strip"></div>
+                <div id="stay-hotels-container"></div>
+              </section>
+
+              <!-- Step 3: Tempo Traveller & Group Vehicle Planner -->
+              <section class="surface-card" id="transport-studio">
+                <div style="display:flex;align-items:flex-end;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:16px;">
+                  <div>
+                    <span class="section-kicker">Step 3 &middot; Group Road Transport</span>
+                    <h2 class="section-title" style="font-size:1.55rem;margin-bottom:4px;">Tempo Traveller &amp; Vehicle Estimator</h2>
+                    <p style="margin:0;font-size:0.86rem;color:var(--muted);">Auto-matched to your group size with realistic per-km tariff, driver bhatta, and hill permits/tolls.</p>
+                  </div>
+                  <button type="button" id="transport-auto-match-btn" class="btn btn-outline btn-sm">Auto-Match to Group Size</button>
+                </div>
+
+                <div class="transport-config-grid">
+                  <div class="field-group">
+                    <label class="field-label" for="transport-vehicle-select">Vehicle / Tempo Traveller</label>
+                    <select id="transport-vehicle-select" class="select"></select>
+                  </div>
+                  <div class="field-group">
+                    <label class="field-label" for="transport-pickup-hub">Pickup &amp; Drop Hub</label>
+                    <input type="text" id="transport-pickup-hub" class="input" placeholder="e.g. Chandigarh Airport / Delhi ISBT" maxlength="120" />
+                  </div>
+                  <div class="field-group">
+                    <label class="field-label" for="transport-km-input">Circuit Distance (km)</label>
+                    <input type="number" id="transport-km-input" class="input tabular" min="50" max="10000" step="50" value="1400" />
+                  </div>
+                </div>
+
+                <div id="transport-capacity-warning" class="status-banner status-banner--warn" style="display:none;margin-bottom:14px;"></div>
+                <div id="transport-breakdown-box" class="transport-breakdown-box"></div>
+              </section>
+
+              <section class="surface-card">
+                <span class="section-kicker">Step 4 &middot; Editable Route Schedule</span>
+                <h2 class="section-title" style="font-size:1.55rem;margin-bottom:18px;" id="itinerary-heading">Day-Wise Itinerary</h2>
+                <div id="itinerary-container"></div>
+              </section>
+            </div>
+
+            <!-- Right Column: Smart Group Budget Calculator -->
+            <aside id="budget-calculator" class="surface-card" style="position:sticky;top:92px;">
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px;flex-wrap:wrap;">
+                <div>
+                  <span class="section-kicker">Group Expense Estimator</span>
+                  <h2 class="section-title" style="font-size:1.5rem;">Budget Calculator (₹)</h2>
+                </div>
+                <button type="button" id="auto-estimate-budget-btn" class="btn btn-outline btn-sm">Auto-Estimate</button>
+              </div>
+
+              <div class="budget-grid">
+                <div class="field-group">
+                  <label class="field-label" for="exp-accommodation">Accommodation (₹)</label>
+                  <input type="number" id="exp-accommodation" class="input tabular" min="0" step="500" value="40000" />
+                </div>
+                <div class="field-group">
+                  <label class="field-label" for="exp-food">Food &amp; Dining (₹)</label>
+                  <input type="number" id="exp-food" class="input tabular" min="0" step="250" value="22000" />
+                </div>
+                <div class="field-group">
+                  <label class="field-label" for="exp-transportation">Inter-City &amp; Local Transport (₹)</label>
+                  <input type="number" id="exp-transportation" class="input tabular" min="0" step="500" value="32000" />
+                </div>
+                <div class="field-group">
+                  <label class="field-label" for="exp-activities">Activities &amp; Entry (₹)</label>
+                  <input type="number" id="exp-activities" class="input tabular" min="0" step="250" value="14000" />
+                </div>
+                <div class="field-group">
+                  <label class="field-label" for="exp-shopping">Shopping (₹)</label>
+                  <input type="number" id="exp-shopping" class="input tabular" min="0" step="250" value="7000" />
+                </div>
+                <div class="field-group">
+                  <label class="field-label" for="exp-other">Other Expenses (₹)</label>
+                  <input type="number" id="exp-other" class="input tabular" min="0" step="250" value="5000" />
+                </div>
+              </div>
+
+              <div class="budget-summary-grid">
+                <div>
+                  <span class="spec-label">Total Group Cost</span>
+                  <div id="calc-total-cost" class="kpi-value" style="font-size:1.45rem;">₹0</div>
+                </div>
+                <div>
+                  <span class="spec-label" id="calc-per-person-label">Per-Person Split</span>
+                  <div id="calc-per-person" class="kpi-value" style="font-size:1.45rem;">₹0</div>
+                </div>
+                <div style="grid-column:1 / -1;">
+                  <span class="spec-label">Remaining vs Target Group Budget</span>
+                  <div id="calc-remaining" class="kpi-value" style="font-size:1.25rem;">₹0</div>
+                </div>
+              </div>
+
+              <div id="calc-budget-status" class="status-banner status-banner--ok" style="margin-bottom:20px;"></div>
+
+              <h3 style="margin:0 0 12px;font-size:0.95rem;color:var(--navy);">Category-Wise Breakdown</h3>
+              <div id="calc-breakdown-bars" style="margin-bottom:22px;"></div>
+
+              <!-- Optional International Currency Conversion -->
+              <div style="padding-top:18px;border-top:1px solid var(--border);">
+                <div class="field-group" style="margin-bottom:10px;">
+                  <label class="field-label" for="calc-currency">International Currency Conversion</label>
+                  <select id="calc-currency" class="select">
+                    <option value="INR">INR — Indian Rupee (Primary ₹)</option>
+                    <option value="USD">USD — US Dollar</option>
+                    <option value="EUR">EUR — Euro</option>
+                    <option value="GBP">GBP — British Pound</option>
+                    <option value="AED">AED — UAE Dirham</option>
+                    <option value="JPY">JPY — Japanese Yen</option>
+                    <option value="SGD">SGD — Singapore Dollar</option>
+                    <option value="THB">THB — Thai Baht</option>
+                    <option value="AUD">AUD — Australian Dollar</option>
+                  </select>
+                </div>
+                <div id="calc-currency-output" class="tabular" style="font-size:0.9rem;font-weight:600;color:var(--navy);"></div>
+                <p id="calc-currency-note" style="margin:4px 0 0;font-size:0.78rem;color:var(--muted);"></p>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer id="site-footer"></footer>
+
+    <script type="module" src="/js/planner.js"></script>
+  </body>
+</html>

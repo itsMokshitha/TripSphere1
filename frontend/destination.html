@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Destination Explorer — TRiPSPHERE</title>
+    <meta name="description" content="Search and filter all 104 Indian and international destinations by state, country, category, budget range, and popularity." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Playfair+Display:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/css/style.css" />
+    <link rel="stylesheet" href="/css/animations.css" />
+    <link rel="stylesheet" href="/css/responsive.css" />
+  </head>
+  <body data-page="destination">
+    <header id="site-header"></header>
+
+    <main>
+      <!-- Single Destination Detail View (shown when ?id=... is provided) -->
+      <div id="destination-detail-view" style="display:none;"></div>
+
+      <!-- Full Destination Explorer View (shown when browsing all destinations) -->
+      <div id="destination-explorer-view">
+        <section class="page-banner">
+          <div class="container page-enter">
+            <span class="section-kicker" style="color:var(--coral);">Destination Discovery Engine</span>
+            <h1 class="page-banner-title">Destination Explorer</h1>
+            <p class="page-banner-lead">
+              Search across all 104 curated destinations in India and worldwide. Filter by state, country, travel category, or estimated INR budget and sort by price or popularity.
+            </p>
+          </div>
+        </section>
+
+        <section class="section">
+          <div class="container">
+            <div class="filter-panel">
+              <div class="filter-grid">
+                <div class="field-group">
+                  <label class="field-label" for="exp-search">Search Destinations</label>
+                  <input id="exp-search" class="input" type="search" placeholder="Name, state, country, or attraction..." />
+                </div>
+                <div class="field-group">
+                  <label class="field-label" for="exp-location">Country or Indian State</label>
+                  <select id="exp-location" class="select"></select>
+                </div>
+                <div class="field-group">
+                  <label class="field-label" for="exp-category">Category</label>
+                  <select id="exp-category" class="select">
+                    <option value="">All Categories</option>
+                    <option value="Beaches">Beaches</option>
+                    <option value="Mountains">Mountains</option>
+                    <option value="Adventure">Adventure</option>
+                    <option value="Heritage">Heritage</option>
+                    <option value="Nature">Nature</option>
+                    <option value="Spiritual">Spiritual</option>
+                    <option value="Shopping">Shopping</option>
+                    <option value="Food and Culture">Food and Culture</option>
+                  </select>
+                </div>
+                <div class="field-group">
+                  <label class="field-label" for="exp-budget">Budget Range (INR Est.)</label>
+                  <select id="exp-budget" class="select">
+                    <option value="">All Budgets</option>
+                    <option value="under15k">Under ₹15,000</option>
+                    <option value="15k-40k">₹15,000 – ₹40,000</option>
+                    <option value="40k-120k">₹40,000 – ₹1,20,000</option>
+                    <option value="above120k">Above ₹1,20,000</option>
+                  </select>
+                </div>
+                <div class="field-group">
+                  <label class="field-label" for="exp-sort">Sort By</label>
+                  <select id="exp-sort" class="select">
+                    <option value="popularity">Popularity</option>
+                    <option value="budget_asc">Est. Budget: Low to High</option>
+                    <option value="budget_desc">Est. Budget: High to Low</option>
+                    <option value="name_asc">Alphabetical</option>
+                  </select>
+                </div>
+                <div>
+                  <button type="button" id="exp-reset-btn" class="btn btn-outline">Reset</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="results-meta">
+              <span id="explorer-count">Loading destinations...</span>
+            </div>
+
+            <div id="explorer-grid" class="dest-grid"></div>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <footer id="site-footer"></footer>
+
+    <script type="module" src="/js/destinations.js"></script>
+  </body>
+</html>
